@@ -3,142 +3,184 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>羽球天地 | Badminton World</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羽球天地 3.0 | Badminton World</title>
 <style>
+:root{
+ --bg:#09111f;--panel:#121e30;--panel2:#192a40;
+ --text:#edf5ff;--muted:#91a4bd;--green:#43e0b0;
+ --blue:#56a5ff;--border:#293b54;--red:#ff7188;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b1020;--panel:#131c30;--panel2:#19243a;--text:#eef3ff;--muted:#94a3b8;--blue:#55a6ff;--green:#45e0b1}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{height:72px;border-bottom:1px solid #26334b;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#0b1020ee;backdrop-filter:blur(15px);z-index:10}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-weight:650}
+.primary{background:linear-gradient(120deg,var(--green),var(--blue));color:#071421}
+.secondary{background:#263a55;color:white}
+header{position:sticky;top:0;z-index:20;background:#09111fee;backdrop-filter:blur(15px);border-bottom:1px solid var(--border);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:850}
 .logo span{color:var(--green)}
-nav{display:flex;gap:25px}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;cursor:pointer}
-nav a:hover,nav a.active{color:var(--green)}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 17px;font-weight:600}
-.primary{background:linear-gradient(120deg,#45e0b1,#55a6ff);color:#071321}
-.secondary{background:#263650;color:white}
-main{max-width:1120px;margin:auto;padding:35px 22px}
-.hero{background:linear-gradient(120deg,#142d40,#192442 60%,#183c43);border:1px solid #30465b;border-radius:22px;padding:48px 38px;position:relative;overflow:hidden}
-.hero:after{content:"🏸";position:absolute;right:8%;top:15px;font-size:130px;opacity:.13;transform:rotate(-25deg)}
-.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:42px;margin:17px 0 12px}
-.hero p{color:#b7c7dc;line-height:1.8;max-width:490px}
-.hero button{margin-top:25px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
-.stat,.card{background:var(--panel);border:1px solid #263650;border-radius:16px;padding:20px}
+nav{display:flex;gap:20px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px;cursor:pointer}
+nav a.active,nav a:hover{color:var(--green)}
+main{max-width:1180px;margin:auto;padding:30px 20px;min-height:75vh}
+.page{display:none}.page.active{display:block}
+.hero{padding:45px 35px;border:1px solid #34536a;border-radius:22px;background:linear-gradient(120deg,#143c43,#172b48 65%,#142039);position:relative;overflow:hidden}
+.hero:after{content:"🏸";position:absolute;right:7%;top:10px;font-size:130px;opacity:.14;transform:rotate(-25deg)}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--green)}
+h1{font-size:40px;margin:16px 0}
+.hero p{color:#b6c8dc;line-height:1.8;max-width:520px}
+.hero button{margin-top:23px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.stat,.card,.post,.video-card,.tool{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px}
 .stat strong{font-size:25px;display:block;margin-bottom:5px}
 .stat span,.muted{color:var(--muted);font-size:13px}
-.section{margin-top:36px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.section{margin-top:32px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .section-head h2{font-size:21px}
-.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
-.post{background:var(--panel);border:1px solid #263650;border-radius:16px;padding:20px;margin-bottom:14px}
-.post-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#45e0b1,#368cff);display:grid;place-items:center;font-size:20px}
-.post p{line-height:1.8;color:#d6e0ef;margin:12px 0}
-.post-actions{display:flex;gap:12px;margin-top:16px}
-.post-actions button{background:#202e45;color:#b9c8dc;font-size:13px}
-.post-actions button.liked{color:#ff7996}
-.topic{padding:14px 0;border-bottom:1px solid #29364d;display:flex;justify-content:space-between}
-.topic:last-child{border:0}
-.topic span{color:var(--muted);font-size:12px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.tool{background:var(--panel);border:1px solid #263650;border-radius:16px;padding:22px;cursor:pointer;transition:.2s}
-.tool:hover{transform:translateY(-4px);border-color:var(--green)}
-.tool .emoji{font-size:30px;margin-bottom:13px}
-.tool h3{font-size:16px;margin-bottom:8px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool{cursor:pointer;transition:.2s}
+.tool:hover,.video-card:hover{transform:translateY(-3px);border-color:var(--green)}
+.tool .emoji{font-size:29px;margin-bottom:12px}
+.tool h3{font-size:16px;margin-bottom:7px}
 .tool p{font-size:12px;color:var(--muted);line-height:1.7}
-.page{display:none}
-.page.active{display:block}
-input,textarea,select{width:100%;padding:13px;background:#0d1729;border:1px solid #34445d;border-radius:10px;color:white;margin:9px 0 15px;font:inherit}
-textarea{min-height:110px;resize:vertical}
-label{font-size:13px;color:#b9c8dc}
-.form-card{max-width:620px}
-.racket{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
-.racket strong{display:block;margin-bottom:6px}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-td,th{text-align:left;padding:13px;border-bottom:1px solid #29364d;font-size:13px}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+.post{margin-bottom:14px}
+.post p{line-height:1.8;margin:12px 0;color:#d5e2f3;overflow-wrap:anywhere}
+.post-top{display:flex;align-items:center;gap:12px}
+.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;font-size:21px;color:#071421}
+.post-actions{display:flex;gap:10px;margin-top:14px}
+.post-actions button{background:#24364f;color:#c7d5e8;font-size:12px}
+.post-actions .liked{color:var(--red)}
+.topic{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.topic:last-child{border:0}
+input,textarea,select{width:100%;padding:12px;background:#0b1728;border:1px solid #344a65;border-radius:9px;color:white;margin:8px 0 15px}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;color:#b7c8dc}
+.form-card{max-width:650px}
+.racket{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--muted)}
-footer{text-align:center;padding:35px;color:#64748b;font-size:12px;margin-top:35px}
-.notice{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.7}
-@media(max-width:700px){
- header{padding:0 16px;height:auto;min-height:65px;flex-wrap:wrap;gap:12px;padding-top:13px;padding-bottom:13px}
- nav{order:3;width:100%;overflow:auto;gap:20px;padding:8px 0}
- main{padding:20px 14px}
- h1{font-size:31px}
- .hero{padding:32px 22px}
- .hero:after{right:0;font-size:90px}
- .layout{grid-template-columns:1fr}
+/* 视频天地 */
+.video-hero{padding:30px;border-radius:18px;background:linear-gradient(120deg,#153b43,#182744);border:1px solid #35536b;margin-bottom:23px}
+.video-hero h2{font-size:27px;margin:10px 0}
+.video-hero p{color:#b5c7dc;line-height:1.8;font-size:14px}
+.video-count{color:var(--green);font-size:13px;margin-top:12px}
+.video-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+.video-tabs button{background:#1b2a40;color:#aabbd0;font-size:13px}
+.video-tabs button.active{background:var(--green);color:#071421}
+.searchbar{display:flex;gap:9px;margin:15px 0}
+.searchbar input{margin:0}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.video-card{padding:0;overflow:hidden;transition:.2s;min-width:0}
+.video-cover{height:115px;background:linear-gradient(135deg,#193c4d,#263151);display:grid;place-items:center;font-size:40px;position:relative}
+.video-cover:after{content:"▶";position:absolute;background:#0008;border-radius:50%;padding:10px 14px;font-size:16px}
+.video-info{padding:14px}
+.video-info h3{font-size:14px;line-height:1.6;margin-bottom:7px}
+.video-info p{font-size:12px;color:var(--muted);line-height:1.6}
+.video-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.video-actions button{font-size:11px;padding:8px 10px}
+.tag{display:inline-block;color:var(--green);font-size:11px;background:#1a423e;padding:5px 8px;border-radius:6px;margin-bottom:8px}
+.video-player{background:#000;border:1px solid var(--border);border-radius:16px;padding:12px;margin:18px 0}
+.video-player iframe,.video-player video{width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#000}
+.video-player h3{margin:12px 0}
+.video-player p{color:var(--muted);font-size:12px;line-height:1.7}
+.upload-area{border:1px dashed #47617e;border-radius:14px;padding:22px;margin-top:15px}
+.notice{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+footer{text-align:center;padding:35px;color:#687e99;font-size:12px;line-height:2}
+.empty{text-align:center;color:var(--muted);padding:28px}
+@media(max-width:800px){
+ .video-grid{grid-template-columns:repeat(2,1fr)}
  .tools{grid-template-columns:repeat(2,1fr)}
- .stats{gap:8px}
- .stat{padding:13px}
+ .layout{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ header{padding:12px}
+ nav{width:100%;order:3;gap:17px;padding:5px 0}
+ main{padding:18px 12px}
+ h1{font-size:29px}
+ .hero{padding:30px 20px}
+ .hero:after{font-size:85px;right:0}
+ .video-grid{grid-template-columns:1fr}
+ .video-cover{height:150px}
+ .stats{gap:7px}
+ .stat{padding:12px}
  .stat strong{font-size:20px}
+ .searchbar{flex-direction:column}
 }
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">🏸 羽球<span>天地</span></div>
  <nav>
   <a class="active" onclick="showPage('home',this)">首页</a>
   <a onclick="showPage('community',this)">社区</a>
+  <a onclick="showPage('videos',this)">视频天地</a>
   <a onclick="showPage('equipment',this)">装备库</a>
   <a onclick="showPage('matches',this)">比赛中心</a>
   <a onclick="showPage('profile',this)">个人主页</a>
  </nav>
- <button class="primary" onclick="showPage('community')">加入社区</button>
+ <button class="primary" onclick="showPage('videos')">观看视频</button>
 </header>
 
 <main>
 <!-- 首页 -->
 <section id="home" class="page active">
  <div class="hero">
-  <div class="eyebrow">BADMINTON WORLD · 2027</div>
+  <div class="eyebrow">BADMINTON WORLD · 3.0</div>
   <h1>热爱羽球，不止于球场。</h1>
-  <p>这里是属于每一位羽毛球爱好者的天地。分享技术、交流装备、寻找球友、记录每一次进步。</p>
-  <button class="primary" onclick="showPage('community')">探索羽球社区 →</button>
+  <p>比赛、教学、装备、交流。这里是属于每一位羽毛球爱好者的天地。看经典比赛，学专业技术，认识更多球友。</p>
+  <button class="primary" onclick="showPage('videos')">进入视频天地 →</button>
  </div>
  <div class="stats">
   <div class="stat"><strong id="postCount">0</strong><span>社区动态</span></div>
-  <div class="stat"><strong>🏸</strong><span>热爱羽毛球</span></div>
-  <div class="stat"><strong>2027</strong><span>全新起点</span></div>
+  <div class="stat"><strong>50</strong><span>经典比赛档案</span></div>
+  <div class="stat"><strong>5</strong><span>比赛项目</span></div>
  </div>
  <div class="section">
-  <div class="section-head"><h2>发现更多</h2><span class="muted">EXPLORE</span></div>
+  <div class="section-head"><h2>探索羽球天地</h2><span class="muted">EXPLORE</span></div>
   <div class="tools">
+   <div class="tool" onclick="showPage('videos')"><div class="emoji">🎬</div><h3>视频天地</h3><p>50场比赛、教学、装备测评</p></div>
    <div class="tool" onclick="showPage('community')"><div class="emoji">💬</div><h3>球友社区</h3><p>分享动态，交流心得</p></div>
-   <div class="tool" onclick="showPage('equipment')"><div class="emoji">🎾</div><h3>装备收藏</h3><p>探索球拍与运动装备</p></div>
-   <div class="tool" onclick="showPage('matches')"><div class="emoji">🏆</div><h3>比赛中心</h3><p>记录比赛与个人成绩</p></div>
-   <div class="tool" onclick="showPage('profile')"><div class="emoji">👤</div><h3>个人主页</h3><p>打造自己的球友档案</p></div>
-   <div class="tool" onclick="showPage('community')"><div class="emoji">🤝</div><h3>寻找球友</h3><p>认识更多羽毛球爱好者</p></div>
-   <div class="tool" onclick="showPage('matches')"><div class="emoji">📊</div><h3>成绩记录</h3><p>记录每一次进步</p></div>
+   <div class="tool" onclick="showPage('equipment')"><div class="emoji">🎾</div><h3>装备收藏</h3><p>记录你的球拍和磅数</p></div>
+   <div class="tool" onclick="showPage('matches')"><div class="emoji">🏆</div><h3>比赛中心</h3><p>记录比分和个人战绩</p></div>
+   <div class="tool" onclick="showPage('profile')"><div class="emoji">👤</div><h3>个人主页</h3><p>展示自己的羽球档案</p></div>
+   <div class="tool" onclick="showPage('videos','')"><div class="emoji">📚</div><h3>技术课堂</h3><p>从基础到高阶系统学习</p></div>
+  </div>
+ </div>
+ <div class="section">
+  <div class="section-head"><h2>精选教学</h2><button class="secondary" onclick="showPage('videos')">查看全部</button></div>
+  <div class="card">
+   <h3>📖 羽毛球基础精要（全集）</h3>
+   <p class="muted" style="margin:9px 0">握拍、挥拍、步法、发球、单打战术、双打站位等系统课程。</p>
+   <button class="primary" onclick="playVideo('BV17t411j7Qr','羽毛球基础精要（全集）')">立即学习</button>
   </div>
  </div>
 </section>
 
 <!-- 社区 -->
 <section id="community" class="page">
- <div class="section-head"><div><h2>社区广场</h2><p class="muted">分享你的羽球生活</p></div><button class="primary" onclick="document.getElementById('publishForm').scrollIntoView({behavior:'smooth'})">＋ 发布动态</button></div>
+ <div class="section-head"><div><h2>社区广场</h2><p class="muted">分享你的羽球生活</p></div></div>
  <div class="layout">
   <div>
    <div id="feed"></div>
-   <div class="card form-card" id="publishForm">
+   <div class="card form-card">
     <h3>✍️ 发布新动态</h3>
-    <label>你的昵称</label>
-    <input id="author" placeholder="请输入昵称">
-    <label>分享内容</label>
-    <textarea id="content" placeholder="今天打球有什么收获？"></textarea>
+    <label>昵称</label><input id="author" placeholder="请输入昵称">
+    <label>分享内容</label><textarea id="content" placeholder="今天打球有什么收获？"></textarea>
     <button class="primary" onclick="publish()">发布动态</button>
    </div>
   </div>
   <div>
    <div class="card">
     <h3>🔥 热门话题</h3>
-    <div class="topic">球拍推荐 <span>#装备</span></div>
-    <div class="topic">双打配合技巧 <span>#技术</span></div>
-    <div class="topic">如何提高杀球质量 <span>#训练</span></div>
-    <div class="topic">寻找周末球友 <span>#约球</span></div>
+    <div class="topic">球拍推荐 <span class="muted">#装备</span></div>
+    <div class="topic">双打配合技巧 <span class="muted">#技术</span></div>
+    <div class="topic">如何提高杀球质量 <span class="muted">#训练</span></div>
+    <div class="topic">寻找周末球友 <span class="muted">#约球</span></div>
    </div>
    <div class="card" style="margin-top:15px">
     <h3>📜 社区公约</h3>
@@ -148,7 +190,74 @@ footer{text-align:center;padding:35px;color:#64748b;font-size:12px;margin-top:35
  </div>
 </section>
 
-<!-- 装备 -->
+<!-- 视频天地 -->
+<section id="videos" class="page">
+ <div class="video-hero">
+  <div class="eyebrow">BADMINTON VIDEO CENTER</div>
+  <h2>🎬 羽球视频天地</h2>
+  <p>经典赛事回顾 · 世界冠军技术教学 · 球拍测评 · 实战分析</p>
+  <div class="video-count">50 场经典比赛档案 · 五大比赛项目 · 持续更新</div>
+ </div>
+
+ <div class="video-player" id="playerBox" style="display:none">
+  <div id="playerContent"></div>
+  <h3 id="playerTitle">正在播放</h3>
+  <p>如果播放器无法显示，请使用下方的「在 B 站打开」按钮。部分视频可能限制站外播放。</p>
+  <button class="secondary" id="openBili" style="margin-top:12px">在 B 站打开 ↗</button>
+ </div>
+
+ <div class="section-head">
+  <h2>🏆 经典比赛专区</h2>
+  <span class="muted">共 50 场</span>
+ </div>
+ <div class="video-tabs" id="matchTabs">
+  <button class="active" onclick="filterMatches('全部',this)">全部 50</button>
+  <button onclick="filterMatches('男单',this)">男单 10</button>
+  <button onclick="filterMatches('女单',this)">女单 10</button>
+  <button onclick="filterMatches('男双',this)">男双 10</button>
+  <button onclick="filterMatches('女双',this)">女双 10</button>
+  <button onclick="filterMatches('混双',this)">混双 10</button>
+ </div>
+ <div class="searchbar">
+  <input id="videoSearch" placeholder="搜索选手、赛事或比赛名称..." oninput="renderVideos()">
+  <button class="secondary" onclick="document.getElementById('videoSearch').value='';renderVideos()">清除</button>
+ </div>
+ <div class="video-grid" id="matchGrid"></div>
+
+ <div class="section">
+  <div class="section-head"><h2>📚 技术教学专区</h2></div>
+  <div class="video-tabs" id="lessonTabs">
+   <button class="active" onclick="filterLessons('全部',this)">全部</button>
+   <button onclick="filterLessons('基础',this)">基础技术</button>
+   <button onclick="filterLessons('进阶',this)">进阶技术</button>
+   <button onclick="filterLessons('双打',this)">双打战术</button>
+   <button onclick="filterLessons('实战',this)">实战分析</button>
+  </div>
+  <div class="video-grid" id="lessonGrid"></div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>📤 视频投稿与本地上传</h2></div>
+  <div class="card">
+   <h3>添加 B 站视频</h3>
+   <p class="muted" style="margin:8px 0 14px">粘贴 B 站视频链接或 BV 号，即可加入你自己的视频收藏。</p>
+   <label>视频标题</label><input id="customTitle" placeholder="例如：我的羽毛球训练记录">
+   <label>B 站链接或 BV 号</label><input id="customBv" placeholder="https://www.bilibili.com/video/BV...">
+   <button class="primary" onclick="addCustomVideo()">添加到我的视频</button>
+  </div>
+  <div class="upload-area">
+   <h3>🎥 上传自己的视频</h3>
+   <p class="muted" style="margin:8px 0 12px">支持 MP4、WebM、MOV 等浏览器支持的视频格式。</p>
+   <label>视频标题</label><input id="uploadTitle" placeholder="给视频起个名字">
+   <input type="file" id="videoFile" accept="video/*">
+   <button class="primary" onclick="uploadLocal()">上传到本机视频库</button>
+   <div id="uploadStatus" class="notice">本地视频保存在当前浏览器，不会自动上传到 GitHub 或分享给其他访客。</div>
+   <div id="localVideos" style="margin-top:15px"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 装备库 -->
 <section id="equipment" class="page">
  <h2>🎾 羽球装备库</h2>
  <p class="muted" style="margin-top:8px">记录你喜欢的球拍与装备</p>
@@ -162,11 +271,11 @@ footer{text-align:center;padding:35px;color:#64748b;font-size:12px;margin-top:35
  </div>
  <div class="card" style="margin-top:18px">
   <h3>我的收藏</h3>
-  <div id="racketList" class="muted" style="margin-top:15px">还没有收藏球拍，添加你的第一支球拍吧！</div>
+  <div id="racketList" class="muted" style="margin-top:15px">还没有收藏球拍</div>
  </div>
 </section>
 
-<!-- 比赛 -->
+<!-- 比赛中心 -->
 <section id="matches" class="page">
  <h2>🏆 比赛中心</h2>
  <p class="muted" style="margin-top:8px">记录每一场比赛，见证自己的进步</p>
@@ -178,8 +287,7 @@ footer{text-align:center;padding:35px;color:#64748b;font-size:12px;margin-top:35
   <button class="primary" onclick="addMatch()">保存比赛</button>
  </div>
  <div class="card" style="margin-top:18px">
-  <h3>比赛历史</h3>
-  <div id="matchList" class="muted" style="margin-top:15px">暂无比赛记录</div>
+  <h3>比赛历史</h3><div id="matchList" class="muted" style="margin-top:15px">暂无比赛记录</div>
  </div>
 </section>
 
@@ -192,57 +300,311 @@ footer{text-align:center;padding:35px;color:#64748b;font-size:12px;margin-top:35
   </div>
   <div style="margin-top:25px">
    <label>修改昵称</label><input id="nickname" placeholder="输入你的昵称">
-   <label>个人简介</label><textarea id="bio" placeholder="介绍一下自己，例如：喜欢进攻型打法"></textarea>
+   <label>个人简介</label><textarea id="bio" placeholder="介绍一下自己"></textarea>
    <label>常用球拍</label><input id="favorite" placeholder="例如：天斧100ZZ">
    <button class="primary" onclick="saveProfile()">保存个人资料</button>
   </div>
  </div>
 </section>
-
-<footer>🏸 羽球天地 · BADMINTON WORLD<br><br>热爱羽球，连接每一位热爱运动的人。<br><br>© 2027 羽球天地</footer>
 </main>
 
+<footer>
+ 🏸 羽球天地 · BADMINTON WORLD<br>
+ 热爱羽球，连接每一位热爱运动的人。<br>
+ © 2027 羽球天地
+</footer>
+
 <script>
-const getData=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
-const saveData=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const getData=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const saveData=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function showPage(id,link){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
- if(link)link.classList.add('active');
+ if(link && link.classList)link.classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='videos'){renderVideos();renderLessons();renderLocalVideos()}
 }
 
-let posts=getData('bw_posts',[
- {name:'羽球爱好者',content:'欢迎来到羽球天地！🏸 期待认识更多热爱羽毛球的朋友！',likes:3,time:'社区公告'}
-]);
+/* 50场比赛档案
+   有 BV 号的条目使用站内播放器。
+   没有核实 BV 号的条目使用 B 站搜索入口，不伪造视频地址。
+*/
+const matches=[
+['男单','林丹 VS 李宗伟','2012伦敦奥运会男单决赛','林丹 / 李宗伟','BV1xL411z7eX'],
+['男单','林丹 VS 李宗伟','2011世锦赛男单决赛','林丹 / 李宗伟',''],
+['男单','林丹 VS 李宗伟','2016里约奥运会男单半决赛','林丹 / 李宗伟',''],
+['男单','林丹 VS 李宗伟','2008北京奥运会经典对决','林丹 / 李宗伟',''],
+['男单','李宗伟 VS 谌龙','2014全英公开赛男单决赛','李宗伟 / 谌龙','BV1qv4y1L7mG'],
+['男单','谌龙 VS 李宗伟','2013全英公开赛男单决赛','谌龙 / 李宗伟','BV1bJtfeGEUo'],
+['男单','桃田贤斗 VS 谌龙','中国常州公开赛经典比赛','桃田贤斗 / 谌龙','BV1GJ411M7e6'],
+['男单','桃田贤斗 VS 李宗伟','2018马来西亚公开赛决赛','桃田贤斗 / 李宗伟','BV1yW411d7KG'],
+['男单','安赛龙 VS 桃田贤斗','2021丹麦公开赛决赛','安赛龙 / 桃田贤斗','BV1K34y1U7f1'],
+['男单','李梓嘉 VS 安赛龙','2021全英公开赛决赛','李梓嘉 / 安赛龙','BV1To4y1z7yF'],
+
+['女单','马林 VS 辛杜','2016里约奥运会女单决赛','马林 / 辛杜',''],
+['女单','李雪芮 VS 王仪涵','2016亚锦赛女单决赛','李雪芮 / 王仪涵','BV1mQ4y1C7KL'],
+['女单','陈雨菲 VS 戴资颖','东京奥运会女单决赛','陈雨菲 / 戴资颖','BV1RQ4y1y764'],
+['女单','安洗莹 VS 戴资颖','2023世界羽联总决赛半决赛','安洗莹 / 戴资颖','BV1dC4y1S7HG'],
+['女单','李雪芮 VS 戴资颖','2012伦敦奥运会女单比赛','李雪芮 / 戴资颖','BV1cf4y1L7hJ'],
+['女单','马林 VS 李雪芮','2016里约奥运会女单决赛','马林 / 李雪芮',''],
+['女单','陈雨菲 VS 马林','2023世界羽联总决赛','陈雨菲 / 马林',''],
+['女单','戴资颖 VS 山口茜','世界巡回赛经典对决','戴资颖 / 山口茜',''],
+['女单','王仪涵 VS 李雪芮','中国女单经典对决','王仪涵 / 李雪芮',''],
+['女单','安洗莹 VS 陈雨菲','世界顶尖女单经典对决','安洗莹 / 陈雨菲',''],
+
+['男双','傅海峰/蔡赟 VS 郑在成/李龙大','2009世锦赛男双决赛','风云组合 / 韩国组合','BV1TW411o7S2'],
+['男双','蔡赟/傅海峰 VS 李在珍/黄智万','2008北京奥运会男双半决赛','蔡赟 / 傅海峰','BV1c44y1b7LT'],
+['男双','蔡赟/傅海峰 VS 马基斯/亨德拉','2006中国公开赛男双决赛','风云组合 / 印尼组合','BV1Ax411Q7PW'],
+['男双','蔡赟/傅海峰 VS 郑在成/李龙大','2010广州亚运会男团决赛','风云组合 / 韩国组合','BV1Eq4y137zF'],
+['男双','梁伟铿/王昶 VS 阿尔菲安/阿迪安托','2023世界羽联总决赛','中国组合 / 印尼组合',''],
+['男双','刘雨辰/欧烜屹 VS 江珉赫/徐承宰','2023世界羽联总决赛','中国组合 / 韩国组合',''],
+['男双','李俊慧/刘雨辰 VS 嘉村健士/园田启悟','世界大赛经典对决','中国组合 / 日本组合',''],
+['男双','郑在成/李龙大 VS 蔡赟/傅海峰','经典男双巅峰对决','韩国组合 / 中国组合',''],
+['男双','阿尔菲安/阿迪安托 VS 梁伟铿/王昶','世界巡回赛经典对决','印尼组合 / 中国组合',''],
+['男双','基多/塞蒂亚万 VS 蔡赟/傅海峰','奥运冠军组合经典对决','印尼组合 / 中国组合',''],
+
+['女双','陈清晨/贾一凡 VS 刘圣书/谭宁','2023世界羽联总决赛','凡尘组合 / 圣谭组合',''],
+['女双','志田千阳/松山奈未 VS 白荷娜/李绍熙','2023世界羽联总决赛','日本组合 / 韩国组合',''],
+['女双','于洋/王晓理 VS 田卿/赵芸蕾','中国女双经典内战','中国组合',''],
+['女双','杜婧/于洋 VS 李孝贞/李敬元','2008北京奥运会女双决赛','中国组合 / 韩国组合',''],
+['女双','陈清晨/贾一凡 VS 松友美佐纪/高桥礼华','世界顶级女双经典对决','中国组合 / 日本组合',''],
+['女双','贾一凡/陈清晨 VS 福岛由纪/广田彩花','世界大赛经典对决','中国组合 / 日本组合',''],
+['女双','松友美佐纪/高桥礼华 VS 陈清晨/贾一凡','女双巅峰对决','日本组合 / 中国组合',''],
+['女双','杜婧/于洋 VS 程文欣/简毓瑾','奥运周期经典女双','中国组合 / 中国台北组合',''],
+['女双','刘圣书/谭宁 VS 陈清晨/贾一凡','新老女双组合对决','中国组合',''],
+['女双','张殊贤/郑雨 VS 世界顶尖组合','世界巡回赛女双精选','中国组合',''],
+
+['混双','张楠/赵芸蕾 VS 徐晨/马晋','中国混双经典内战','张楠 / 赵芸蕾',''],
+['混双','郑思维/黄雅琼 VS 徐承宰/蔡侑玎','2023世界羽联总决赛','雅思组合 / 韩国组合',''],
+['混双','冯彦哲/黄东萍 VS 渡边勇大/东野有纱','2023世界羽联总决赛','中国组合 / 日本组合',''],
+['混双','张楠/赵芸蕾 VS 徐晨/马晋','2016奥运周期经典对决','中国组合',''],
+['混双','渡边勇大/东野有纱 VS 郑思维/黄雅琼','世界巡回赛经典对决','日本组合 / 中国组合',''],
+['混双','陈炳顺/吴柳萤 VS 张楠/赵芸蕾','里约奥运会经典对决','马来西亚组合 / 中国组合',''],
+['混双','郑思维/黄雅琼 VS 王懿律/黄东萍','中国混双经典对决','中国组合',''],
+['混双','徐晨/马晋 VS 陈炳顺/吴柳萤','世界大赛经典对决','中国组合 / 马来西亚组合',''],
+['混双','渡边勇大/东野有纱 VS 王懿律/黄东萍','奥运周期经典对决','日本组合 / 中国组合',''],
+['混双','郑思维/黄雅琼 VS 德查波/沙西丽','世界巡回赛经典对决','中国组合 / 泰国组合','']
+];
+
+let currentFilter='全部';
+let currentLesson='全部';
+let favorites=getData('bw_favorites',[]);
+let customVideos=getData('bw_custom_videos',[]);
+
+function biliSearch(title){
+ return 'https://search.bilibili.com/all?keyword='+encodeURIComponent(title+' 羽毛球');
+}
+function biliUrl(bv){
+ return 'https://www.bilibili.com/video/'+bv+'/';
+}
+function playVideo(bv,title){
+ const box=document.getElementById('playerBox');
+ const content=document.getElementById('playerContent');
+ box.style.display='block';
+ document.getElementById('playerTitle').textContent=title;
+ if(bv){
+  content.innerHTML='<iframe src="https://player.bilibili.com/player.html?bvid='+encodeURIComponent(bv)+'&page=1&high_quality=1&danmaku=0" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>';
+  document.getElementById('openBili').onclick=()=>window.open(biliUrl(bv),'_blank','noopener');
+ }else{
+  content.innerHTML='<div class="empty">该比赛暂未录入核实过的 BV 号。<br>点击下方按钮到 B 站搜索对应比赛。</div>';
+  document.getElementById('openBili').onclick=()=>window.open(biliSearch(title),'_blank','noopener');
+ }
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function filterMatches(f,btn){
+ currentFilter=f;
+ document.querySelectorAll('#matchTabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ renderVideos();
+}
+function renderVideos(){
+ const q=(document.getElementById('videoSearch')?.value||'').toLowerCase();
+ const list=matches.map((m,i)=>({m,i})).filter(x=>
+  (currentFilter==='全部'||x.m[0]===currentFilter)&&
+  x.m.join(' ').toLowerCase().includes(q)
+ );
+ document.getElementById('matchGrid').innerHTML=list.map(({m,i})=>`
+ <article class="video-card">
+  <div class="video-cover">🏸</div>
+  <div class="video-info">
+   <span class="tag">${safe(m[0])} · 经典比赛档案</span>
+   <h3>${safe(m[1])}</h3>
+   <p>${safe(m[2])}</p>
+   <p style="margin-top:5px">${safe(m[3])}</p>
+   <div class="video-actions">
+    <button class="primary" onclick="playVideo('${safe(m[4])}','${safe(m[1])}')">${m[4]?'站内播放':'查找视频'}</button>
+    <button class="secondary" onclick="window.open('${m[4]?biliUrl(m[4]):biliSearch(m[1]+' '+m[2])}','_blank','noopener')">B站观看 ↗</button>
+    <button class="secondary" onclick="toggleFavorite(${i})">${favorites.includes('m'+i)?'★ 已收藏':'☆ 收藏'}</button>
+   </div>
+  </div>
+ </article>`).join('')||'<div class="empty">没有找到相关比赛</div>';
+}
+function toggleFavorite(id){
+ favorites=favorites.includes('m'+id)?favorites.filter(x=>x!=='m'+id):[...favorites,'m'+id];
+ saveData('bw_favorites',favorites);renderVideos();
+}
+
+const lessons=[
+ ['基础','羽毛球基础精要（全集）','握拍、挥拍、基本步法、发球、单打和双打战术','BV17t411j7Qr'],
+ ['基础','肖杰教练：学打羽毛球','系统课程：场地、握拍、发球、步法、击球','BV1Ui4y1m7h9'],
+ ['基础','学打羽毛球：肖杰（全集）','45集基础教学课程','BV19x411u7Rt'],
+ ['基础','世界冠军教你打羽毛球','林丹、李宗伟、傅海峰等冠军技术示范','BV1NV411n7Kt'],
+ ['基础','羽毛球高清教学：从小白到大师','握拍、发球、击球、规则、基础训练','BV11E411d7iT'],
+ ['进阶','羽毛球专家教学','赵剑华、肖杰专业技术讲解','BV1DZ4y1C7vu'],
+ ['进阶','学打羽毛球：专家把脉','步法、反手、后场击球、发力和实战','BV1d4411a7Xy'],
+ ['进阶','世界冠军技术动作合集','正手发球、接发球、四角球、杀球和假动作','BV1NV411n7Kt'],
+ ['双打','羽毛球双打轮转教学','前后站位、搭档补位、空当覆盖','BV1RGV26oEBT'],
+ ['双打','双打站位与战术基础','接发球站位、进攻轮转、攻防转换','BV17t411j7Qr'],
+ ['实战','林丹 VS 李宗伟经典比赛分析','学习拉吊突击、节奏变化和场上判断','BV1xL411z7eX'],
+ ['实战','桃田贤斗 VS 谌龙比赛','学习防守、控制和连续进攻','BV1GJ411M7e6']
+];
+function filterLessons(f,btn){
+ currentLesson=f;
+ document.querySelectorAll('#lessonTabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');renderLessons();
+}
+function renderLessons(){
+ let list=lessons.filter(x=>currentLesson==='全部'||x[0]===currentLesson);
+ document.getElementById('lessonGrid').innerHTML=list.map(x=>`
+ <article class="video-card">
+  <div class="video-cover">📚</div>
+  <div class="video-info">
+   <span class="tag">${safe(x[0])}教学</span>
+   <h3>${safe(x[1])}</h3>
+   <p>${safe(x[2])}</p>
+   <div class="video-actions">
+    <button class="primary" onclick="playVideo('${x[3]}','${safe(x[1])}')">站内播放</button>
+    <button class="secondary" onclick="window.open('${biliUrl(x[3])}','_blank','noopener')">B站打开 ↗</button>
+   </div>
+  </div>
+ </article>`).join('');
+}
+function extractBv(input){
+ let m=input.match(/BV[0-9A-Za-z]{10}/);
+ return m?m[0]:'';
+}
+function addCustomVideo(){
+ let title=document.getElementById('customTitle').value.trim();
+ let raw=document.getElementById('customBv').value.trim();
+ let bv=extractBv(raw);
+ if(!title||!bv)return alert('请填写标题，并输入正确的 B 站 BV 号或视频链接');
+ customVideos.unshift({title,bv});
+ saveData('bw_custom_videos',customVideos);
+ document.getElementById('customTitle').value='';
+ document.getElementById('customBv').value='';
+ renderLocalVideos();
+ alert('已添加到我的视频');
+}
+function renderLocalVideos(){
+ const el=document.getElementById('localVideos');
+ if(!el)return;
+ el.innerHTML=customVideos.length?'<h3 style="margin-bottom:10px">我添加的 B 站视频</h3>'+customVideos.map((v,i)=>`
+ <div class="racket"><div><strong>${safe(v.title)}</strong><div class="muted">${safe(v.bv)}</div></div>
+ <div><button class="primary" onclick="playVideo('${safe(v.bv)}','${safe(v.title)}')">播放</button>
+ <button class="secondary" onclick="removeCustom(${i})">删除</button></div></div>`).join(''):'<p class="muted">还没有添加视频</p>';
+}
+function removeCustom(i){customVideos.splice(i,1);saveData('bw_custom_videos',customVideos);renderLocalVideos()}
+
+/* IndexedDB 本地视频 */
+let db;
+let localUrls={};
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject('浏览器不支持本地视频数据库');return}
+  const req=indexedDB.open('BadmintonWorldDB',1);
+  req.onupgradeneeded=e=>{
+   const d=e.target.result;
+   if(!d.objectStoreNames.contains('videos'))d.createObjectStore('videos',{keyPath:'id',autoIncrement:true});
+  };
+  req.onsuccess=e=>{db=e.target.result;resolve(db)};
+  req.onerror=()=>reject('数据库打开失败');
+ });
+}
+async function uploadLocal(){
+ const file=document.getElementById('videoFile').files[0];
+ const title=document.getElementById('uploadTitle').value.trim()||file?.name;
+ if(!file)return alert('请先选择视频文件');
+ if(!file.type.startsWith('video/'))return alert('请选择视频文件');
+ const status=document.getElementById('uploadStatus');
+ status.textContent='正在保存视频...';
+ try{
+  const d=await openDB();
+  await new Promise((resolve,reject)=>{
+   const tx=d.transaction('videos','readwrite');
+   tx.objectStore('videos').add({title,fileName:file.name,type:file.type,blob:file,created:Date.now()});
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+  });
+  status.textContent='上传成功！视频保存在当前浏览器。';
+  document.getElementById('uploadTitle').value='';
+  document.getElementById('videoFile').value='';
+  renderLocalVideos();
+ }catch(e){status.textContent='保存失败：'+e+'。请检查浏览器存储空间。'}
+}
+async function renderLocalVideos(){
+ const el=document.getElementById('localVideos');
+ if(!el)return;
+ let custom=customVideos.length?'<h3 style="margin-bottom:10px">我添加的 B 站视频</h3>'+customVideos.map((v,i)=>`
+ <div class="racket"><div><strong>${safe(v.title)}</strong><div class="muted">${safe(v.bv)}</div></div>
+ <div><button class="primary" onclick="playVideo('${safe(v.bv)}','${safe(v.title)}')">播放</button><button class="secondary" onclick="removeCustom(${i})">删除</button></div></div>`).join(''):'';
+ el.innerHTML=custom+'<h3 style="margin:18px 0 10px">本地上传的视频</h3><div id="indexedList" class="muted">正在读取...</div>';
+ try{
+  const d=await openDB();
+  const items=await new Promise((resolve,reject)=>{
+   const req=d.transaction('videos','readonly').objectStore('videos').getAll();
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  const list=document.getElementById('indexedList');
+  if(!items.length){list.textContent='还没有本地视频';return}
+  list.innerHTML=items.map(v=>`
+   <div class="racket"><div><strong>${safe(v.title)}</strong><div class="muted">${safe(v.fileName)}</div></div>
+   <div><button class="primary" onclick="playLocal(${v.id})">播放</button><button class="secondary" onclick="deleteLocal(${v.id})">删除</button></div></div>`).join('');
+ }catch(e){document.getElementById('indexedList').textContent='暂时无法读取本地视频'}
+}
+async function playLocal(id){
+ const d=await openDB();
+ const v=await new Promise((resolve,reject)=>{
+  const r=d.transaction('videos','readonly').objectStore('videos').get(id);
+  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+ });
+ if(!v)return;
+ const url=URL.createObjectURL(v.blob);
+ document.getElementById('playerBox').style.display='block';
+ document.getElementById('playerContent').innerHTML='<video controls playsinline src="'+url+'"></video>';
+ document.getElementById('playerTitle').textContent=v.title;
+ document.getElementById('openBili').style.display='none';
+ document.getElementById('playerBox').scrollIntoView({behavior:'smooth'});
+}
+async function deleteLocal(id){
+ if(!confirm('确定删除这个本地视频吗？'))return;
+ const d=await openDB();
+ await new Promise(resolve=>{
+  const tx=d.transaction('videos','readwrite');tx.objectStore('videos').delete(id);tx.oncomplete=resolve;
+ });
+ renderLocalVideos();
+}
+
+/* 社区 */
+let posts=getData('bw_posts',[{name:'羽球爱好者',content:'欢迎来到羽球天地！🏸 期待认识更多热爱羽毛球的朋友！',likes:3,time:'社区公告'}]);
 function renderPosts(){
  document.getElementById('feed').innerHTML=posts.map((p,i)=>`
- <div class="post">
-  <div class="post-top"><div class="avatar">🏸</div><div><strong>${safe(p.name)}</strong><div class="muted">${safe(p.time)}</div></div></div>
-  <p>${safe(p.content).replace(/\n/g,'<br>')}</p>
-  <div class="post-actions"><button class="${p.liked?'liked':''}" onclick="likePost(${i})">♥ ${p.likes} 点赞</button></div>
- </div>`).join('');
+ <div class="post"><div class="post-top"><div class="avatar">🏸</div><div><strong>${safe(p.name)}</strong><div class="muted">${safe(p.time)}</div></div></div>
+ <p>${safe(p.content).replace(/\n/g,'<br>')}</p>
+ <div class="post-actions"><button class="${p.liked?'liked':''}" onclick="likePost(${i})">♥ ${p.likes} 点赞</button></div></div>`).join('');
  document.getElementById('postCount').textContent=posts.length;
 }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function publish(){
  let name=document.getElementById('author').value.trim()||'羽球爱好者';
  let content=document.getElementById('content').value.trim();
  if(!content)return alert('请先输入动态内容');
  posts.unshift({name,content,likes:0,time:new Date().toLocaleString(),liked:false});
- saveData('bw_posts',posts);
- document.getElementById('content').value='';
- renderPosts();
- alert('发布成功！');
+ saveData('bw_posts',posts);document.getElementById('content').value='';renderPosts();
 }
-function likePost(i){
- posts[i].liked=!posts[i].liked;
- posts[i].likes+=posts[i].liked?1:-1;
- saveData('bw_posts',posts);renderPosts();
-}
+function likePost(i){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;saveData('bw_posts',posts);renderPosts()}
 
+/* 装备 */
 let rackets=getData('bw_rackets',[]);
 function renderRackets(){
  document.getElementById('racketList').innerHTML=rackets.length?rackets.map((r,i)=>`
@@ -252,31 +614,29 @@ function addRacket(){
  let name=document.getElementById('racketName').value.trim();
  if(!name)return alert('请输入球拍型号');
  rackets.push({name,weight:document.getElementById('racketWeight').value,pound:document.getElementById('racketPound').value||'未填写磅数'});
- saveData('bw_rackets',rackets);renderRackets();
- document.getElementById('racketName').value='';
+ saveData('bw_rackets',rackets);renderRackets();document.getElementById('racketName').value='';
 }
-function removeRacket(i){rackets.splice(i,1);saveData('bw_rackets',rackets);renderRackets();}
+function removeRacket(i){rackets.splice(i,1);saveData('bw_rackets',rackets);renderRackets()}
 
-let matches=getData('bw_matches',[]);
-function renderMatches(){
- document.getElementById('matchList').innerHTML=matches.length?`
- <table><tr><th>对手</th><th>比分</th><th>结果</th></tr>${matches.map(m=>`<tr><td>${safe(m.opponent)}</td><td>${safe(m.score)}</td><td>${safe(m.result)}</td></tr>`).join('')}</table>`:'暂无比赛记录';
+/* 个人比赛记录 */
+let matchRecords=getData('bw_matches',[]);
+function renderMatchRecords(){
+ document.getElementById('matchList').innerHTML=matchRecords.length?
+ '<table><tr><th>对手</th><th>比分</th><th>结果</th></tr>'+
+ matchRecords.map(m=>`<tr><td>${safe(m.opponent)}</td><td>${safe(m.score)}</td><td>${safe(m.result)}</td></tr>`).join('')+'</table>':'暂无比赛记录';
 }
 function addMatch(){
- let opponent=document.getElementById('opponent').value.trim();
- let score=document.getElementById('score').value.trim();
+ let opponent=document.getElementById('opponent').value.trim(),score=document.getElementById('score').value.trim();
  if(!opponent||!score)return alert('请填写对手和比分');
- matches.unshift({opponent,score,result:document.getElementById('result').value});
- saveData('bw_matches',matches);renderMatches();
- document.getElementById('opponent').value='';
- document.getElementById('score').value='';
- alert('比赛记录已保存');
+ matchRecords.unshift({opponent,score,result:document.getElementById('result').value});
+ saveData('bw_matches',matchRecords);renderMatchRecords();
+ document.getElementById('opponent').value='';document.getElementById('score').value='';
 }
 
+/* 个人主页 */
 function saveProfile(){
- let name=document.getElementById('nickname').value.trim()||'羽球爱好者';
- saveData('bw_profile',{name,bio:document.getElementById('bio').value,favorite:document.getElementById('favorite').value});
- renderProfile();alert('个人资料保存成功');
+ let p={name:document.getElementById('nickname').value.trim()||'羽球爱好者',bio:document.getElementById('bio').value,favorite:document.getElementById('favorite').value};
+ saveData('bw_profile',p);renderProfile();alert('个人资料保存成功');
 }
 function renderProfile(){
  let p=getData('bw_profile',{name:'羽球爱好者',bio:'',favorite:''});
@@ -285,10 +645,15 @@ function renderProfile(){
  document.getElementById('bio').value=p.bio;
  document.getElementById('favorite').value=p.favorite;
 }
+
+/* 初始化 */
 renderPosts();
 renderRackets();
-renderMatches();
+renderMatchRecords();
 renderProfile();
+renderVideos();
+renderLessons();
+renderLocalVideos();
 </script>
 </body>
 </html>

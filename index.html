@@ -1,16 +1,294 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f7f9f7"><title>羽球天地 · Badminton Community</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>羽球天地 | Badminton World</title>
 <style>
-:root{--green:#b8ef45;--deep:#17231b;--muted:#778078;--line:#e8ece8;--bg:#f6f8f5;--card:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--deep);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1120px)/2),24px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;font-size:20px}.nav{display:flex;gap:26px;color:#68716a;font-size:14px}.nav span{cursor:pointer}.nav span.active{color:var(--deep);font-weight:750}.user-area{display:flex;align-items:center;gap:10px}.pill{border:0;border-radius:999px;padding:10px 17px;background:var(--green);font-weight:750}.plain{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px}.wrap{max-width:1120px;margin:32px auto;padding:0 24px}.hero{background:#17231b;color:#fff;border-radius:25px;padding:34px 38px;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:210px}.hero:after{content:'🏸';font-size:150px;position:absolute;right:55px;top:10px;opacity:.95;transform:rotate(-18deg)}.hero h1{font-size:34px;line-height:1.2;margin:0 0 12px;letter-spacing:-1px}.hero p{color:#c1cbc2;margin:0 0 22px}.hero .tag{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800;margin-bottom:14px}.hero button{background:var(--green);border:0;border-radius:12px;padding:12px 18px;font-weight:800}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;margin-top:24px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}.section-head h2{font-size:19px;margin:0}.sub{font-size:12px;color:var(--muted)}.composer,.post,.side-card{background:var(--card);border:1px solid var(--line);border-radius:18px}.composer{padding:17px;margin-bottom:16px}.compose-top{display:flex;gap:12px;align-items:flex-start}.avatar{width:40px;height:40px;flex:none;border-radius:50%;background:#e9f5d4;display:grid;place-items:center;font-weight:800;color:#38541b}.composer textarea{border:0;outline:0;resize:vertical;min-height:65px;width:100%;padding:8px 0;color:var(--deep)}.compose-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}.compose-bottom small{color:var(--muted)}.post{padding:18px;margin-bottom:14px}.post-head{display:flex;align-items:center;gap:11px}.post-name{font-weight:750;font-size:14px}.post-time{font-size:11px;color:var(--muted);margin-top:3px}.post-text{font-size:14px;line-height:1.8;margin:15px 0;white-space:pre-wrap}.post-actions{display:flex;gap:20px;border-top:1px solid var(--line);padding-top:12px}.action{border:0;background:none;color:#69736b;font-size:13px;padding:3px}.action.liked{color:#4d8615;font-weight:800}.comment-box{display:flex;gap:8px;margin-top:12px}.comment-box input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline-color:#b8ef45}.comment{font-size:12px;padding:9px 0;border-bottom:1px solid #f0f2f0}.comment b{margin-right:6px}.side-card{padding:18px;margin-bottom:15px}.side-card h3{font-size:14px;margin:0 0 14px}.stat{display:flex;justify-content:space-between;padding:9px 0;color:#69736b;font-size:13px}.stat strong{color:var(--deep)}.topic{display:inline-block;background:#f0f6e7;border-radius:8px;padding:7px 9px;margin:3px;font-size:12px;color:#4c681e}.foot{color:#9aa29b;font-size:11px;text-align:center;padding:25px}.empty{text-align:center;color:var(--muted);padding:35px 10px}.modal-bg{position:fixed;inset:0;background:#10181099;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:20px;padding:25px;width:min(390px,100%);box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:block;width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0;outline-color:#b8ef45}.modal-actions{display:flex;gap:9px;margin-top:14px}.modal-actions button{flex:1}.notice{font-size:11px;color:#879087;line-height:1.6;margin-top:14px}.hidden{display:none!important}
-@media(max-width:760px){.top{padding:0 16px}.nav{display:none}.wrap{padding:0 14px;margin:18px auto}.hero{padding:27px 23px;min-height:190px}.hero h1{font-size:27px}.hero:after{font-size:90px;right:12px;top:45px;opacity:.35}.layout{grid-template-columns:1fr}.sidebar{display:none}.user-area .plain{display:none}}
-</style></head><body>
-<header class="top"><div class="brand"><div class="logo">🏸</div>羽球天地｜张万豪</div><nav class="nav"><span class="active" id="navHome">社区广场</span><span id="navMine">我的主页</span></nav><div class="user-area" id="userArea"><button class="plain" onclick="openAuth('login')">登录</button><button class="pill" onclick="openAuth('register')">加入社区</button></div></header>
-<main class="wrap"><section class="hero"><div><div class="tag">BADMINTON · CONNECT · SHARE</div><h1>热爱羽球，分享每一刻。</h1><p>从球场到生活，认识志同道合的球友。</p><button onclick="focusComposer()">发布一条动态　↗</button></div></section>
-<div class="layout"><section><div class="section-head"><h2 id="feedTitle">社区动态</h2><span class="sub" id="postCount">最新分享</span></div><div class="composer" id="composer"><div class="compose-top"><div class="avatar" id="composeAvatar">球</div><textarea id="postInput" placeholder="今天在球场有什么新发现？分享你的训练、装备或想法……"></textarea></div><div class="compose-bottom"><small>友善交流，让热爱连接彼此</small><button class="pill" onclick="publish()">发布动态</button></div></div><div id="feed"></div></section>
-<aside class="sidebar"><div class="side-card"><h3>社区小档案</h3><div class="stat"><span>动态总数</span><strong id="statPosts">0</strong></div><div class="stat"><span>本机账号</span><strong id="statUsers">0</strong></div><div class="stat"><span>社区口号</span><strong>热爱不设限</strong></div></div><div class="side-card"><h3>热门话题</h3><span class="topic"># 羽毛球技术</span><span class="topic"># 球拍装备</span><span class="topic"># 训练日常</span><span class="topic"># 球场故事</span></div><div class="side-card"><h3>社区公约</h3><div class="sub" style="line-height:1.9">尊重每一位球友<br>分享真实、有价值的内容<br>理性讨论，友善交流<br>让羽毛球连接更多人</div></div></aside></div><div class="foot">羽球天地 · 为每一份热爱留个位置<br>第一版体验原型</div></main>
-<div class="modal-bg" id="authModal"><div class="modal"><h2 id="modalTitle">加入羽球天地</h2><p id="modalSub">创建账号，开始分享你的羽球生活。</p><input class="field" id="authName" placeholder="昵称（注册时填写）"><input class="field" id="authEmail" placeholder="邮箱或用户名"><input class="field" id="authPassword" type="password" placeholder="密码"><div class="modal-actions"><button class="plain" onclick="closeAuth()">取消</button><button class="pill" id="authSubmit" onclick="submitAuth()">创建账号</button></div><div class="notice">演示版账号数据仅保存在当前浏览器中。请勿使用真实密码。</div></div></div>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1020;--panel:#131c30;--panel2:#19243a;--text:#eef3ff;--muted:#94a3b8;--blue:#55a6ff;--green:#45e0b1}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid #26334b;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#0b1020ee;backdrop-filter:blur(15px);z-index:10}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:25px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover,nav a.active{color:var(--green)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 17px;font-weight:600}
+.primary{background:linear-gradient(120deg,#45e0b1,#55a6ff);color:#071321}
+.secondary{background:#263650;color:white}
+main{max-width:1120px;margin:auto;padding:35px 22px}
+.hero{background:linear-gradient(120deg,#142d40,#192442 60%,#183c43);border:1px solid #30465b;border-radius:22px;padding:48px 38px;position:relative;overflow:hidden}
+.hero:after{content:"🏸";position:absolute;right:8%;top:15px;font-size:130px;opacity:.13;transform:rotate(-25deg)}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:42px;margin:17px 0 12px}
+.hero p{color:#b7c7dc;line-height:1.8;max-width:490px}
+.hero button{margin-top:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.stat,.card{background:var(--panel);border:1px solid #263650;border-radius:16px;padding:20px}
+.stat strong{font-size:25px;display:block;margin-bottom:5px}
+.stat span,.muted{color:var(--muted);font-size:13px}
+.section{margin-top:36px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.section-head h2{font-size:21px}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.post{background:var(--panel);border:1px solid #263650;border-radius:16px;padding:20px;margin-bottom:14px}
+.post-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#45e0b1,#368cff);display:grid;place-items:center;font-size:20px}
+.post p{line-height:1.8;color:#d6e0ef;margin:12px 0}
+.post-actions{display:flex;gap:12px;margin-top:16px}
+.post-actions button{background:#202e45;color:#b9c8dc;font-size:13px}
+.post-actions button.liked{color:#ff7996}
+.topic{padding:14px 0;border-bottom:1px solid #29364d;display:flex;justify-content:space-between}
+.topic:last-child{border:0}
+.topic span{color:var(--muted);font-size:12px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tool{background:var(--panel);border:1px solid #263650;border-radius:16px;padding:22px;cursor:pointer;transition:.2s}
+.tool:hover{transform:translateY(-4px);border-color:var(--green)}
+.tool .emoji{font-size:30px;margin-bottom:13px}
+.tool h3{font-size:16px;margin-bottom:8px}
+.tool p{font-size:12px;color:var(--muted);line-height:1.7}
+.page{display:none}
+.page.active{display:block}
+input,textarea,select{width:100%;padding:13px;background:#0d1729;border:1px solid #34445d;border-radius:10px;color:white;margin:9px 0 15px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;color:#b9c8dc}
+.form-card{max-width:620px}
+.racket{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.racket strong{display:block;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #29364d;font-size:13px}
+th{color:var(--muted)}
+footer{text-align:center;padding:35px;color:#64748b;font-size:12px;margin-top:35px}
+.notice{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.7}
+@media(max-width:700px){
+ header{padding:0 16px;height:auto;min-height:65px;flex-wrap:wrap;gap:12px;padding-top:13px;padding-bottom:13px}
+ nav{order:3;width:100%;overflow:auto;gap:20px;padding:8px 0}
+ main{padding:20px 14px}
+ h1{font-size:31px}
+ .hero{padding:32px 22px}
+ .hero:after{right:0;font-size:90px}
+ .layout{grid-template-columns:1fr}
+ .tools{grid-template-columns:repeat(2,1fr)}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🏸 羽球<span>天地</span></div>
+ <nav>
+  <a class="active" onclick="showPage('home',this)">首页</a>
+  <a onclick="showPage('community',this)">社区</a>
+  <a onclick="showPage('equipment',this)">装备库</a>
+  <a onclick="showPage('matches',this)">比赛中心</a>
+  <a onclick="showPage('profile',this)">个人主页</a>
+ </nav>
+ <button class="primary" onclick="showPage('community')">加入社区</button>
+</header>
+
+<main>
+<!-- 首页 -->
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">BADMINTON WORLD · 2027</div>
+  <h1>热爱羽球，不止于球场。</h1>
+  <p>这里是属于每一位羽毛球爱好者的天地。分享技术、交流装备、寻找球友、记录每一次进步。</p>
+  <button class="primary" onclick="showPage('community')">探索羽球社区 →</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="postCount">0</strong><span>社区动态</span></div>
+  <div class="stat"><strong>🏸</strong><span>热爱羽毛球</span></div>
+  <div class="stat"><strong>2027</strong><span>全新起点</span></div>
+ </div>
+ <div class="section">
+  <div class="section-head"><h2>发现更多</h2><span class="muted">EXPLORE</span></div>
+  <div class="tools">
+   <div class="tool" onclick="showPage('community')"><div class="emoji">💬</div><h3>球友社区</h3><p>分享动态，交流心得</p></div>
+   <div class="tool" onclick="showPage('equipment')"><div class="emoji">🎾</div><h3>装备收藏</h3><p>探索球拍与运动装备</p></div>
+   <div class="tool" onclick="showPage('matches')"><div class="emoji">🏆</div><h3>比赛中心</h3><p>记录比赛与个人成绩</p></div>
+   <div class="tool" onclick="showPage('profile')"><div class="emoji">👤</div><h3>个人主页</h3><p>打造自己的球友档案</p></div>
+   <div class="tool" onclick="showPage('community')"><div class="emoji">🤝</div><h3>寻找球友</h3><p>认识更多羽毛球爱好者</p></div>
+   <div class="tool" onclick="showPage('matches')"><div class="emoji">📊</div><h3>成绩记录</h3><p>记录每一次进步</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 社区 -->
+<section id="community" class="page">
+ <div class="section-head"><div><h2>社区广场</h2><p class="muted">分享你的羽球生活</p></div><button class="primary" onclick="document.getElementById('publishForm').scrollIntoView({behavior:'smooth'})">＋ 发布动态</button></div>
+ <div class="layout">
+  <div>
+   <div id="feed"></div>
+   <div class="card form-card" id="publishForm">
+    <h3>✍️ 发布新动态</h3>
+    <label>你的昵称</label>
+    <input id="author" placeholder="请输入昵称">
+    <label>分享内容</label>
+    <textarea id="content" placeholder="今天打球有什么收获？"></textarea>
+    <button class="primary" onclick="publish()">发布动态</button>
+   </div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>🔥 热门话题</h3>
+    <div class="topic">球拍推荐 <span>#装备</span></div>
+    <div class="topic">双打配合技巧 <span>#技术</span></div>
+    <div class="topic">如何提高杀球质量 <span>#训练</span></div>
+    <div class="topic">寻找周末球友 <span>#约球</span></div>
+   </div>
+   <div class="card" style="margin-top:15px">
+    <h3>📜 社区公约</h3>
+    <p class="muted" style="line-height:2;margin-top:12px">尊重每一位球友，友善交流。禁止恶意攻击、虚假宣传及不良内容，共同维护良好的羽球环境。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 装备 -->
+<section id="equipment" class="page">
+ <h2>🎾 羽球装备库</h2>
+ <p class="muted" style="margin-top:8px">记录你喜欢的球拍与装备</p>
+ <div class="card" style="margin-top:20px">
+  <h3>添加我的球拍</h3>
+  <label>球拍型号</label><input id="racketName" placeholder="例如：天斧100ZZ">
+  <label>重量</label>
+  <select id="racketWeight"><option>3U</option><option>4U</option><option>5U</option><option>2U</option></select>
+  <label>穿线磅数</label><input id="racketPound" placeholder="例如：27磅">
+  <button class="primary" onclick="addRacket()">添加球拍</button>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>我的收藏</h3>
+  <div id="racketList" class="muted" style="margin-top:15px">还没有收藏球拍，添加你的第一支球拍吧！</div>
+ </div>
+</section>
+
+<!-- 比赛 -->
+<section id="matches" class="page">
+ <h2>🏆 比赛中心</h2>
+ <p class="muted" style="margin-top:8px">记录每一场比赛，见证自己的进步</p>
+ <div class="card" style="margin-top:20px">
+  <h3>记录一场比赛</h3>
+  <label>比赛对手</label><input id="opponent" placeholder="对手昵称">
+  <label>比赛比分</label><input id="score" placeholder="例如：21 : 18">
+  <label>比赛结果</label><select id="result"><option value="胜利">胜利</option><option value="失败">失败</option></select>
+  <button class="primary" onclick="addMatch()">保存比赛</button>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>比赛历史</h3>
+  <div id="matchList" class="muted" style="margin-top:15px">暂无比赛记录</div>
+ </div>
+</section>
+
+<!-- 个人主页 -->
+<section id="profile" class="page">
+ <div class="card">
+  <div style="display:flex;align-items:center;gap:18px">
+   <div class="avatar" style="width:65px;height:65px;font-size:30px">🏸</div>
+   <div><h2 id="showName">羽球爱好者</h2><p class="muted">BADMINTON PLAYER</p></div>
+  </div>
+  <div style="margin-top:25px">
+   <label>修改昵称</label><input id="nickname" placeholder="输入你的昵称">
+   <label>个人简介</label><textarea id="bio" placeholder="介绍一下自己，例如：喜欢进攻型打法"></textarea>
+   <label>常用球拍</label><input id="favorite" placeholder="例如：天斧100ZZ">
+   <button class="primary" onclick="saveProfile()">保存个人资料</button>
+  </div>
+ </div>
+</section>
+
+<footer>🏸 羽球天地 · BADMINTON WORLD<br><br>热爱羽球，连接每一位热爱运动的人。<br><br>© 2027 羽球天地</footer>
+</main>
+
 <script>
-const KEY='yqtd_demo_v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"users":[],"posts":[],"current":null}');let mode='register',view='home';const $=id=>document.getElementById(id);function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function current(){return data.users.find(u=>u.id===data.current)}function initials(n){return (n||'球').trim().slice(0,1)}function openAuth(m){mode=m;$('authModal').classList.add('show');$('modalTitle').textContent=m==='register'?'加入羽球天地':'欢迎回来';$('modalSub').textContent=m==='register'?'创建账号，开始分享你的羽球生活。':'登录你的羽球天地账号。';$('authName').classList.toggle('hidden',m==='login');$('authSubmit').textContent=m==='register'?'创建账号':'登录'}function closeAuth(){$('authModal').classList.remove('show')}function submitAuth(){let name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),pw=$('authPassword').value;if(!email||!pw||pw.length<4){alert('请填写账号和至少4位密码。');return}if(mode==='register'){if(!name){alert('请填写昵称。');return}if(data.users.some(u=>u.email===email)){alert('这个账号已注册，请直接登录。');return}let u={id:'u'+Date.now(),name,email,password:pw};data.users.push(u);data.current=u.id}else{let u=data.users.find(x=>x.email===email&&x.password===pw);if(!u){alert('账号或密码不正确。');return}data.current=u.id}closeAuth();$('authName').value=$('authEmail').value=$('authPassword').value='';save()}function logout(){data.current=null;save()}function publish(){let u=current(),v=$('postInput').value.trim();if(!u){openAuth('login');return}if(!v){alert('先写点内容再发布吧！');return}data.posts.unshift({id:'p'+Date.now(),uid:u.id,text:v,time:Date.now(),likes:[],comments:[]});$('postInput').value='';save()}function like(id){let u=current();if(!u){openAuth('login');return}let p=data.posts.find(x=>x.id===id),i=p.likes.indexOf(u.id);if(i<0)p.likes.push(u.id);else p.likes.splice(i,1);save()}function comment(id){let u=current();if(!u){openAuth('login');return}let input=$('comment-'+id),v=input.value.trim();if(!v)return;data.posts.find(p=>p.id===id).comments.push({uid:u.id,text:v,time:Date.now()});save()}function focusComposer(){if(!current()){openAuth('register');return}$('postInput').focus();$('composer').scrollIntoView({behavior:'smooth',block:'center'})}function ago(t){let m=Math.floor((Date.now()-t)/60000);if(m<1)return'刚刚';if(m<60)return m+'分钟前';if(m<1440)return Math.floor(m/60)+'小时前';return Math.floor(m/1440)+'天前'}function setView(v){view=v;$('feedTitle').textContent=v==='mine'?'我的动态':'社区动态';$('navHome').classList.toggle('active',v==='home');$('navMine').classList.toggle('active',v==='mine');render()}$('navHome').onclick=()=>setView('home');$('navMine').onclick=()=>{if(!current()){openAuth('login');return}setView('mine')};function render(){let u=current();$('userArea').innerHTML=u?`<span style="font-size:13px;font-weight:700">${esc(u.name)}</span><button class="plain" onclick="logout()">退出</button>`:`<button class="plain" onclick="openAuth('login')">登录</button><button class="pill" onclick="openAuth('register')">加入社区</button>`;$('composeAvatar').textContent=initials(u?.name||'球');let posts=view==='mine'&&u?data.posts.filter(p=>p.uid===u.id):data.posts;$('postCount').textContent=posts.length+' 条分享';$('statPosts').textContent=data.posts.length;$('statUsers').textContent=data.users.length;$('feed').innerHTML=posts.length?posts.map(p=>{let author=data.users.find(x=>x.id===p.uid)||{name:'羽球球友'},liked=u&&p.likes.includes(u.id);return `<article class="post"><div class="post-head"><div class="avatar">${esc(initials(author.name))}</div><div><div class="post-name">${esc(author.name)}</div><div class="post-time">${ago(p.time)}</div></div></div><div class="post-text">${esc(p.text)}</div><div class="post-actions"><button class="action ${liked?'liked':''}" onclick="like('${p.id}')">♥　${p.likes.length} 赞</button><span class="action">☰　${p.comments.length} 评论</span></div><div>${p.comments.map(c=>{let cu=data.users.find(x=>x.id===c.uid)||{name:'球友'};return `<div class="comment"><b>${esc(cu.name)}</b>${esc(c.text)}</div>`}).join('')}</div><div class="comment-box"><input id="comment-${p.id}" placeholder="写下友善的评论…" onkeydown="if(event.key==='Enter')comment('${p.id}')"><button class="plain" onclick="comment('${p.id}')">发送</button></div></article>`}).join(''):`<div class="post empty">${view==='mine'?'你还没有发布动态，分享第一条吧！':'这里还很安静，来发布第一条羽球动态吧！'}</div>`}render();
-</script></body></html>
+const getData=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
+const saveData=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+
+function showPage(id,link){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+ if(link)link.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+let posts=getData('bw_posts',[
+ {name:'羽球爱好者',content:'欢迎来到羽球天地！🏸 期待认识更多热爱羽毛球的朋友！',likes:3,time:'社区公告'}
+]);
+function renderPosts(){
+ document.getElementById('feed').innerHTML=posts.map((p,i)=>`
+ <div class="post">
+  <div class="post-top"><div class="avatar">🏸</div><div><strong>${safe(p.name)}</strong><div class="muted">${safe(p.time)}</div></div></div>
+  <p>${safe(p.content).replace(/\n/g,'<br>')}</p>
+  <div class="post-actions"><button class="${p.liked?'liked':''}" onclick="likePost(${i})">♥ ${p.likes} 点赞</button></div>
+ </div>`).join('');
+ document.getElementById('postCount').textContent=posts.length;
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function publish(){
+ let name=document.getElementById('author').value.trim()||'羽球爱好者';
+ let content=document.getElementById('content').value.trim();
+ if(!content)return alert('请先输入动态内容');
+ posts.unshift({name,content,likes:0,time:new Date().toLocaleString(),liked:false});
+ saveData('bw_posts',posts);
+ document.getElementById('content').value='';
+ renderPosts();
+ alert('发布成功！');
+}
+function likePost(i){
+ posts[i].liked=!posts[i].liked;
+ posts[i].likes+=posts[i].liked?1:-1;
+ saveData('bw_posts',posts);renderPosts();
+}
+
+let rackets=getData('bw_rackets',[]);
+function renderRackets(){
+ document.getElementById('racketList').innerHTML=rackets.length?rackets.map((r,i)=>`
+ <div class="racket"><div><strong>🏸 ${safe(r.name)}</strong><span class="muted">${safe(r.weight)} · ${safe(r.pound)}</span></div><button class="secondary" onclick="removeRacket(${i})">删除</button></div>`).join(''):'还没有收藏球拍';
+}
+function addRacket(){
+ let name=document.getElementById('racketName').value.trim();
+ if(!name)return alert('请输入球拍型号');
+ rackets.push({name,weight:document.getElementById('racketWeight').value,pound:document.getElementById('racketPound').value||'未填写磅数'});
+ saveData('bw_rackets',rackets);renderRackets();
+ document.getElementById('racketName').value='';
+}
+function removeRacket(i){rackets.splice(i,1);saveData('bw_rackets',rackets);renderRackets();}
+
+let matches=getData('bw_matches',[]);
+function renderMatches(){
+ document.getElementById('matchList').innerHTML=matches.length?`
+ <table><tr><th>对手</th><th>比分</th><th>结果</th></tr>${matches.map(m=>`<tr><td>${safe(m.opponent)}</td><td>${safe(m.score)}</td><td>${safe(m.result)}</td></tr>`).join('')}</table>`:'暂无比赛记录';
+}
+function addMatch(){
+ let opponent=document.getElementById('opponent').value.trim();
+ let score=document.getElementById('score').value.trim();
+ if(!opponent||!score)return alert('请填写对手和比分');
+ matches.unshift({opponent,score,result:document.getElementById('result').value});
+ saveData('bw_matches',matches);renderMatches();
+ document.getElementById('opponent').value='';
+ document.getElementById('score').value='';
+ alert('比赛记录已保存');
+}
+
+function saveProfile(){
+ let name=document.getElementById('nickname').value.trim()||'羽球爱好者';
+ saveData('bw_profile',{name,bio:document.getElementById('bio').value,favorite:document.getElementById('favorite').value});
+ renderProfile();alert('个人资料保存成功');
+}
+function renderProfile(){
+ let p=getData('bw_profile',{name:'羽球爱好者',bio:'',favorite:''});
+ document.getElementById('showName').textContent=p.name;
+ document.getElementById('nickname').value=p.name==='羽球爱好者'?'':p.name;
+ document.getElementById('bio').value=p.bio;
+ document.getElementById('favorite').value=p.favorite;
+}
+renderPosts();
+renderRackets();
+renderMatches();
+renderProfile();
+</script>
+</body>
+</html>
